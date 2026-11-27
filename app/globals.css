@@ -1686,3 +1686,28 @@ body.theme-light .stack-pill {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.article-figure {
+  margin: 36px 0 0;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.article-figure figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.article-body sub,
+.article-body sup {
+  font-size: 0.72em;
+  line-height: 0;
+}

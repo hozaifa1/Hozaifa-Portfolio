@@ -4,7 +4,10 @@ export type PostBlock =
   | { type: 'h2'; text: string }
   | { type: 'p'; parts: InlinePart[] }
   | { type: 'ul' | 'ol'; items: string[] }
-  | { type: 'table'; label: string; head: string[]; rows: string[][] };
+  | { type: 'table'; label: string; head: string[]; rows: string[][] }
+  | { type: 'figure'; src: string; width: number; height: number; alt: string; caption: string };
+
+// Text in posts may use _{...} for subscripts and ^{...} for superscripts, e.g. I_{ON}, 10^{20}.
 
 export type Post = {
   slug: string;
@@ -23,6 +26,182 @@ const p = (...parts: InlinePart[]): PostBlock => ({ type: 'p', parts });
 const h2 = (text: string): PostBlock => ({ type: 'h2', text });
 
 export const posts: Post[] = [
+  {
+    slug: 'ieee-eds-tcad-hackathon-gaa-nanowire',
+    title: 'How I designed a 6 nm silicon nanowire transistor for the IEEE EDS TCAD Hackathon 2026',
+    seoTitle: 'GAA Nanowire nMOS in Sentaurus TCAD | IEEE TCAD Hackathon',
+    description:
+      'My IEEE EDS TCAD Hackathon 2026 entry: a 6 nm gate-all-around silicon nanowire nMOS in Sentaurus TCAD, where 1 GPa stress gave 35% more on-current.',
+    summary:
+      'I entered the IEEE EDS TCAD Hackathon 2026, a 48-hour contest for students, and this is how I built my entry. It is a gate-all-around silicon nanowire transistor, 6 nm wide with a 15 nm gate, designed in Sentaurus TCAD. Switched on at 0.7 V, it carries 5.42 µA, and 1 GPa of tensile stress adds 35% to that. I was selected among the three winners.',
+    datePublished: '2026-11-27',
+    dateLabel: '27 November 2026',
+    keywords: [
+      'IEEE EDS TCAD Hackathon 2026',
+      'gate-all-around nanowire FET',
+      'Sentaurus TCAD',
+      'silicon nanowire nMOS',
+      'strain engineering',
+      'band-to-band tunneling',
+      'density-gradient quantum correction',
+      'equivalent oxide thickness',
+    ],
+    body: [
+      h2('What was the IEEE EDS TCAD Hackathon 2026?'),
+      p(
+        "TCAD (technology computer-aided design) software simulates how a transistor will behave before it is fabricated. The Educational Activities Committee of the IEEE Electron Devices Society (EDS) organizes this hackathon as part of FET100, which marks 100 years since Julius Lilienfeld's 1925 patent on the field-effect transistor.",
+      ),
+      p(
+        'The 2026 edition was held from 9 am on 8 July to 9 am on 10 July 2026, Pacific time. It is an individual contest for students. Judges simulate every submitted project again to check that it reproduces the reported results.',
+      ),
+      p(
+        'The ',
+        { href: 'https://eds.ieee.org/education/competitions', label: 'IEEE EDS competitions page' },
+        ' lists three winners: Mohith Sai Bathina (IIT Bhubaneswar), Tushar Dudeja (Vellore Institute of Technology) and me, S M Hozaifa Hossain, from the University of Dhaka. The 2025 winners came from India and China, so I am the first winner from Bangladesh.',
+      ),
+
+      h2('What did the 2026 problem ask for?'),
+      p(
+        'The task was to design an n-type silicon nanowire transistor and simulate it in 2D cylindrical coordinates. That means a flat cross-section that the software treats as round. Most of the device was fixed by the rules:',
+      ),
+      {
+        type: 'table',
+        label: 'Fixed constraints in the 2026 problem',
+        head: ['Constraint', 'Value'],
+        rows: [
+          ['Gate length', '15 nm'],
+          ['Wire diameter', '6 nm'],
+          ['Equivalent oxide thickness (EOT)', '0.9 nm'],
+          ['Gate work function', '4.4 eV'],
+          ['Supply voltage (V_{DD})', '0.7 V'],
+          ['Temperature', '300 K'],
+          ['Inner spacer', '4 nm'],
+          ['Stress along the wire', '1 GPa'],
+          ['Channel doping', 'undoped (10^{15} cm^{-3})'],
+          ['Highest doping anywhere', 'below 5 × 10^{20} cm^{-3}'],
+        ],
+      },
+      p(
+        'The rules also required band-to-band tunneling, quantum corrections, drift-diffusion transport and suitable mobility models. Drift-diffusion is the standard, simpler way to model how electrons move: they drift with the electric field and spread out from crowded regions. Mobility is how easily they move through the silicon.',
+      ),
+      p(
+        'Each entry reported four numbers: on-current (I_{ON}), off-current (I_{OFF}), peak transconductance (g_{m}) and the highest electron velocity in the device. I_{ON} is the current with 0.7 V on both the gate and the drain. I_{OFF} is the leakage with the gate at 0 V. Transconductance is how much the current changes for each volt on the gate.',
+      ),
+      p(
+        'Each entry also had to include a self-contained project under 10 MB that needs no extra scripts or settings, and a report under three pages. That left two design choices. The gate insulator has two layers, and I could pick how thick each one is, as long as the EOT stayed at 0.9 nm. I could also pick how to dope the source and drain.',
+      ),
+
+      h2('How did I build the nanowire in Sentaurus?'),
+      p(
+        "I built the device in Sentaurus TCAD from Synopsys. In a gate-all-around transistor the gate wraps the whole wire, so it controls the channel from every side. Because the wire is round, I only drew a flat slice, from the wire's center line outward. Sentaurus then treats that slice as if it were spun around the center line. That gives the current for the full wire while costing only a 2D simulation.",
+      ),
+      {
+        type: 'figure',
+        src: '/images/slides/nanowire-cross-section.webp',
+        width: 1600,
+        height: 742,
+        alt: 'Axisymmetric cross-section of the gate-all-around nanowire: 6 nm silicon wire, SiO2 and HfO2 gate stack, TiN gate 15 nm long, and nitride inner spacers.',
+        caption: 'The simulated slice. The center line of the wire is at r = 0.',
+      },
+      p(
+        "The gate stack is a 0.4 nm silicon dioxide (SiO_{2}) layer on the silicon, then 2.82 nm of hafnium oxide (HfO_{2}), then a titanium nitride (TiN) gate. Silicon nitride spacers 4 nm long sit on each side of the gate and keep it apart from the source and drain. The gate metal's work function, 4.4 eV, was fixed by the rules. It mostly sets the gate voltage at which the transistor turns on. The source and drain are doped with arsenic at 3 × 10^{20} cm^{-3}, which is 40% below the 5 × 10^{20} cm^{-3} limit. The doping stops sharply at the edge of the spacer.",
+      ),
+      p(
+        'EOT is the thickness of plain SiO_{2} that would give the same capacitance as the real stack. With a dielectric constant of 3.9 for SiO_{2} and 22 for HfO_{2}:',
+      ),
+      p('EOT = t_{SiO2} + t_{HfO2} × 3.9/22 = 0.4 + 2.82 × 0.177 = 0.90 nm'),
+
+      h2('Which physics models did I turn on?'),
+      {
+        type: 'table',
+        label: 'Physics models used in the simulation',
+        head: ['Effect', 'Sentaurus model', 'Why it matters here'],
+        rows: [
+          ['Quantum confinement', 'Density gradient (eQuantumPotential)', 'In a 6 nm wire, quantum effects push electrons off the oxide surface toward the middle'],
+          ['Mobility', 'Philips unified, Lombardi, high-field saturation', 'Electrons slow down when they hit dopant atoms or the rough oxide surface, and at high fields their speed levels off'],
+          ['Stress', 'Piezo with subband and deformation-potential terms', '1 GPa changes both the band structure and the mobility'],
+          ['Leakage', 'Nonlocal-path band-to-band tunneling', 'Sets the off-current at the drain edge'],
+          ['Heavy doping', 'OldSlotboom bandgap narrowing', 'Very heavy doping shrinks the silicon bandgap slightly'],
+          ['Carrier statistics', 'Fermi-Dirac', 'The simpler Boltzmann formula is wrong at doping as high as 3 × 10^{20} cm^{-3}'],
+        ],
+      },
+      p(
+        'Band-to-band tunneling is electrons crossing the bandgap directly, which leaks current when the transistor is off. I picked the tunneling model by testing three on the same structure. The on-current stayed at 4.985 µA in all three, but the off-current changed a lot: 7.12 pA with the Hurkx model, 1.53 pA with Schenk and 0.92 pA with the nonlocal-path model. The Hurkx and Schenk models estimate tunneling from the electric field at each single point. The nonlocal model follows the actual path an electron takes through the barrier, so I kept it.',
+      ),
+
+      h2('How did the gate stack give 8.7% more current at the same EOT?'),
+      p(
+        'The EOT formula assumes flat plates. Around a round wire each oxide layer sits at a different radius. For a layer wrapped around a cylinder, capacitance depends on the ratio of its outer radius to its inner radius. A layer close to the wire counts differently from a layer farther out, so two stacks with the same EOT can have different real capacitance.',
+      ),
+      p(
+        'My first design used 0.5 nm of SiO_{2} and 2.26 nm of HfO_{2}. Moving to 0.4 nm SiO_{2} and 2.82 nm HfO_{2} kept EOT at 0.9 nm. On-current rose from 4.99 µA to 5.42 µA (8.7%). Transconductance rose 7.1%.',
+      ),
+      p(
+        'I cannot fully explain that gain yet. My capacitance calculation for the round wire predicts only 4.35% more capacitance, about half the current gain. Off-current also rose a little, from 0.92 pA to 0.99 pA, so the two designs were not compared at equal leakage. A thinner 0.3 nm SiO_{2} layer gave only 1.9% more current. That thickness is hard to make reliably, so I stayed at 0.4 nm.',
+      ),
+
+      h2('What did 1 GPa of stress do?'),
+      p(
+        'The stressed device carries 35.3% more on-current than the same device with no stress, 5.42 µA against 4.00 µA. Transconductance rises 31.7%.',
+      ),
+      {
+        type: 'figure',
+        src: '/images/slides/nanowire-stress-iv.webp',
+        width: 1600,
+        height: 732,
+        alt: 'Drain current against gate voltage for the stressed and unstressed nanowire, log and linear scale, showing 35% more on-current at 1 GPa tension.',
+        caption: 'Stressed (red) and unstressed (black) devices at V_{DS} = 0.7 V.',
+      },
+      p(
+        'Electrons in silicon sit in six groups of energy states, called valleys. In some valleys an electron acts heavy along the wire, and in others it acts light. Tension along the wire lowers the four valleys where electrons are light along the wire (0.19 times the free electron mass) by about 30 meV. The other two valleys rise by about 60 meV. Electrons prefer lower energy, so more of them move into the light valleys and travel faster for the same voltage.',
+      ),
+
+      h2('What were the final numbers?'),
+      {
+        type: 'table',
+        label: 'Final device results at V_DD = 0.7 V',
+        head: ['Measure', 'Per wire', 'Per µm of gate width'],
+        rows: [
+          ['On-current (I_{ON})', '5.42 µA', '287 µA/µm'],
+          ['Off-current (I_{OFF})', '0.99 pA', '52.7 pA/µm'],
+          ['Transconductance at V_{DD}', '39.56 µS', '2.10 mS/µm'],
+          ['I_{ON}/I_{OFF}', '5.5 million', ''],
+          ['Subthreshold swing', '61 mV/dec', ''],
+          ['Threshold voltage', 'about 0.22 V', ''],
+          ['Highest electron velocity', '1.42 × 10^{7} cm/s', ''],
+        ],
+      },
+      p(
+        "The per-µm values are the per-wire values divided by the wire's circumference of 18.85 nm. I_{ON}/I_{OFF} shows how cleanly the transistor switches: 5.5 million times more current on than off. Threshold voltage is the gate voltage at which it turns on. Subthreshold swing is the extra gate voltage needed to raise the current tenfold before it turns on. At room temperature it cannot go below about 60 mV/dec.",
+      ),
+      {
+        type: 'figure',
+        src: '/images/slides/nanowire-idvg-gm.webp',
+        width: 1364,
+        height: 1056,
+        alt: 'Drain current (log scale) and transconductance against gate voltage at 0.7 V drain bias for the final nanowire design, with transconductance still rising at 0.7 V.',
+        caption: 'Drain current (blue, log scale) and transconductance (red) of the final design at V_{DS} = V_{DD} = 0.7 V.',
+      },
+      p(
+        'The fastest electrons sit at the drain end of the channel, where the field is strongest. Velocity overshoot is when electrons briefly move faster than their steady-state speed in a very short channel. Drift-diffusion does not model it, so a real device would carry more on-current than this simulation shows.',
+      ),
+
+      h2('What did I learn?'),
+      {
+        type: 'ol',
+        items: [
+          'Check that the transconductance really peaks. The contest asked for peak g_{m}. I swept the gate voltage from 0 to 0.7 V, and in my device g_{m} was still rising at 0.7 V, the last point of the sweep. It never reached a maximum inside the range, so the "peak" I reported is the value at 0.7 V. I now label it g_{m} at V_{DD}.',
+          'A perfectly sharp doping edge is the best case for on-current. In a real device the doping fades out over a few nanometres. I tried source and drain edges graded like that. They cut off-current to 0.77 pA but lost 9% to 16% of on-current, because the lightly doped stretch adds resistance. A real device would land somewhere between the two.',
+          'Test the package the way the judges will. Before submitting, I unpacked my 3.6 KB project into an empty folder and simulated it from scratch. The results matched my reported numbers to the last digit. A project with a missing file is disqualified.',
+        ],
+      },
+      p(
+        'Next I want to measure the gate capacitance directly. More current is only useful if it does not come with so much extra capacitance that circuits get slower.',
+      ),
+    ],
+    authorNote:
+      'is a semiconductor device and neuromorphic hardware researcher from Bangladesh, an EEE graduate of the University of Dhaka (2026) and a CREST 2027 Research Fellow at Silicon River Bangladesh.',
+  },
   {
     slug: 'siemens-hls-hackathon-cnn-energy-915x',
     title: 'How I cut CNN inference energy 915x to win the Siemens EDA HLS Hackathon 2026',

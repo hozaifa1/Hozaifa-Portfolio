@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ContactSection from '@/components/ContactSection';
@@ -37,12 +38,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+// Renders _{...} as a subscript and ^{...} as a superscript.
+function Rich({ text }: { text: string }) {
+  const pieces = text.split(/([_^]\{[^}]*\})/);
+  return (
+    <>
+      {pieces.map((piece, index) => {
+        if (piece.startsWith('_{')) return <sub key={index}>{piece.slice(2, -1)}</sub>;
+        if (piece.startsWith('^{')) return <sup key={index}>{piece.slice(2, -1)}</sup>;
+        return piece;
+      })}
+    </>
+  );
+}
+
 function Inline({ parts }: { parts: InlinePart[] }) {
   return (
     <>
       {parts.map((part, index) =>
         typeof part === 'string' ? (
-          <span key={index}>{part}</span>
+          <span key={index}>
+            <Rich text={part} />
+          </span>
         ) : (
           <a key={index} className="text-link" href={part.href} target="_blank" rel="noopener noreferrer">
             {part.label}
@@ -56,7 +73,11 @@ function Inline({ parts }: { parts: InlinePart[] }) {
 function Block({ block }: { block: PostBlock }) {
   switch (block.type) {
     case 'h2':
-      return <h2>{block.text}</h2>;
+      return (
+        <h2>
+          <Rich text={block.text} />
+        </h2>
+      );
     case 'p':
       return (
         <p>
@@ -67,7 +88,9 @@ function Block({ block }: { block: PostBlock }) {
       return (
         <ul>
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <Rich text={item} />
+            </li>
           ))}
         </ul>
       );
@@ -75,7 +98,9 @@ function Block({ block }: { block: PostBlock }) {
       return (
         <ol>
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <Rich text={item} />
+            </li>
           ))}
         </ol>
       );
@@ -87,7 +112,7 @@ function Block({ block }: { block: PostBlock }) {
               <tr>
                 {block.head.map((cell) => (
                   <th key={cell} scope="col">
-                    {cell}
+                    <Rich text={cell} />
                   </th>
                 ))}
               </tr>
@@ -96,13 +121,24 @@ function Block({ block }: { block: PostBlock }) {
               {block.rows.map((row) => (
                 <tr key={row.join('|')}>
                   {row.map((cell, index) => (
-                    <td key={`${index}-${cell}`}>{cell}</td>
+                    <td key={`${index}-${cell}`}>
+                      <Rich text={cell} />
+                    </td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      );
+    case 'figure':
+      return (
+        <figure className="article-figure">
+          <Image src={block.src} width={block.width} height={block.height} alt={block.alt} sizes="(max-width: 768px) 100vw, 46rem" />
+          <figcaption>
+            <Rich text={block.caption} />
+          </figcaption>
+        </figure>
       );
   }
 }
@@ -165,7 +201,9 @@ export default async function WritingPostPage({ params }: PageProps) {
         <section className="route-panel" data-theme="cream">
           <div className="content">
             <div className="article-body">
-              <p className="article-lead">{post.summary}</p>
+              <p className="article-lead">
+                <Rich text={post.summary} />
+              </p>
               {post.body.map((block, index) => (
                 <Block key={index} block={block} />
               ))}
