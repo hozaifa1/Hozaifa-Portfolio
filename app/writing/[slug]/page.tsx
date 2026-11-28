@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ContactSection from '@/components/ContactSection';
 import JsonLd from '@/components/JsonLd';
+import PageHead from '@/components/PageHead';
+import Rich from '@/components/Rich';
+import ReadProgress from '@/components/motion/ReadProgress';
 import { SITE_URL, identity, pageSocial, personId, websiteId } from '@/lib/seo';
 import { getPost, posts, type InlinePart, type PostBlock } from '@/lib/writing';
 
@@ -38,20 +40,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-// Renders _{...} as a subscript and ^{...} as a superscript.
-function Rich({ text }: { text: string }) {
-  const pieces = text.split(/([_^]\{[^}]*\})/);
-  return (
-    <>
-      {pieces.map((piece, index) => {
-        if (piece.startsWith('_{')) return <sub key={index}>{piece.slice(2, -1)}</sub>;
-        if (piece.startsWith('^{')) return <sup key={index}>{piece.slice(2, -1)}</sup>;
-        return piece;
-      })}
-    </>
-  );
-}
-
 function Inline({ parts }: { parts: InlinePart[] }) {
   return (
     <>
@@ -61,7 +49,7 @@ function Inline({ parts }: { parts: InlinePart[] }) {
             <Rich text={part} />
           </span>
         ) : (
-          <a key={index} className="text-link" href={part.href} target="_blank" rel="noopener noreferrer">
+          <a key={index} href={part.href} target="_blank" rel="noopener noreferrer">
             {part.label}
           </a>
         ),
@@ -106,7 +94,7 @@ function Block({ block }: { block: PostBlock }) {
       );
     case 'table':
       return (
-        <div className="article-table" role="region" aria-label={block.label} tabIndex={0}>
+        <div className="tbl" role="region" aria-label={block.label} tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -133,9 +121,11 @@ function Block({ block }: { block: PostBlock }) {
       );
     case 'figure':
       return (
-        <figure className="article-figure">
-          <Image src={block.src} width={block.width} height={block.height} alt={block.alt} sizes="(max-width: 768px) 100vw, 46rem" />
-          <figcaption>
+        <figure className="fig">
+          <div className="fig-frame">
+            <Image src={block.src} width={block.width} height={block.height} alt={block.alt} sizes="(max-width: 768px) 100vw, 46rem" />
+          </div>
+          <figcaption className="cap">
             <Rich text={block.caption} />
           </figcaption>
         </figure>
@@ -182,40 +172,52 @@ export default async function WritingPostPage({ params }: PageProps) {
   };
 
   return (
-    <main>
+    <main id="main">
       <JsonLd data={schema} />
+      <ReadProgress />
       <article>
-        <section className="article-hero" data-theme="dark">
-          <div className="content">
-            <p className="section-eyebrow">
-              <Link href="/writing">Writing</Link>
-            </p>
-            <h1 className="article-title">{post.title}</h1>
-            <p className="article-byline">
-              By <Link href="/about">{identity.name}</Link> &middot;{' '}
+        <PageHead
+          className="article-head"
+          title={post.title}
+          kicker={
+            <Link href="/writing">
+              <span className="ul">Writing</span>
+            </Link>
+          }
+          kickerRight="Post"
+        >
+          <p className="byline label soft">
+            <span>
+              By{' '}
+              <Link href="/about">
+                <span className="ul">{identity.name}</span>
+              </Link>
+            </span>
+            <span>
               <time dateTime={post.datePublished}>{post.dateLabel}</time>
+            </span>
+          </p>
+        </PageHead>
+
+        <div className="sec-tight article-body">
+          <div className="prose">
+            <p className="article-lead">
+              <Rich text={post.summary} />
+            </p>
+            {post.body.map((block, index) => (
+              <Block key={index} block={block} />
+            ))}
+            <p className="author-note">
+              <Link href="/about">{identity.name}</Link> {post.authorNote}
+            </p>
+            <p className="more label">
+              <Link href="/writing">
+                <span className="ul">&larr; All writing</span>
+              </Link>
             </p>
           </div>
-        </section>
-
-        <section className="route-panel" data-theme="cream">
-          <div className="content">
-            <div className="article-body">
-              <p className="article-lead">
-                <Rich text={post.summary} />
-              </p>
-              {post.body.map((block, index) => (
-                <Block key={index} block={block} />
-              ))}
-              <p className="article-author">
-                <Link href="/about">{identity.name}</Link> {post.authorNote}
-              </p>
-            </div>
-          </div>
-        </section>
+        </div>
       </article>
-
-      <ContactSection />
     </main>
   );
 }

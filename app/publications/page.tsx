@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import ContactSection from '@/components/ContactSection';
 import JsonLd from '@/components/JsonLd';
+import PageHead from '@/components/PageHead';
+import Reveal from '@/components/motion/Reveal';
 import { publications } from '@/lib/academic';
 import { SITE_URL, identity, personId, pageSocial } from '@/lib/seo';
 
@@ -32,60 +33,53 @@ const articles = {
 
 export default function PublicationsPage() {
   return (
-    <main>
+    <main id="main">
       <JsonLd data={articles} />
-      <section id="hero" data-theme="dark">
-        <div className="content">
-          <div className="hero-grid">
-            <h1 className="hero-tagline">
-              Publications by <em>{identity.name}.</em>
-            </h1>
-            <div className="hero-meta">
-              <span className="role">Peer-reviewed</span>
-              <p>2 journal articles</p>
-              <p>1 conference paper</p>
-              <p style={{ marginTop: '14px' }}>{identity.location}</p>
-            </div>
-            <p className="hero-bio">
-              Papers in activity recognition, social network analysis and nanophotonic
-              device design, with co-authors from the University of Dhaka and beyond.
-            </p>
-            <div className="hero-sub">
-              <span>Publications &middot; 2024 &ndash; 2026</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHead
+        title="Publications"
+        accent={<>by {identity.name}.</>}
+        kicker="Publications · 2024 to 2026"
+        kickerRight={identity.location}
+        intro="Papers in activity recognition, social network analysis and nanophotonic device design, with co-authors from the University of Dhaka and beyond."
+        meta={['Peer-reviewed', '2 journal articles', '1 conference paper']}
+      />
 
-      <section id="publications" className="route-panel" data-theme="pearl">
-        <div className="content">
-          <p className="section-eyebrow">Academic output</p>
-          <h2 className="section-title">
-            Full
-            <br />
-            citation list
-          </h2>
-          <div className="cite-list">
+      <section className="sec-tight" id="publications" aria-labelledby="cites-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="cites-h">
+              Academic output: full citation list
+            </h2>
+            <span className="label soft">{String(publications.length).padStart(2, '0')}</span>
+          </div>
+          <Reveal className="entries">
             {publications.map((pub) => (
-              <article key={pub.id} className="cite" id={pub.id}>
-                <div className="cite-id">
+              <article key={pub.id} className="entry" id={pub.id}>
+                <p className="label soft">
                   [{pub.id}] {pub.type} &middot; {pub.status} &middot; {pub.year}
-                </div>
-                <h2>{pub.title}</h2>
-                <p>{pub.authors.join(', ')}.</p>
-                <p>
-                  <em>{pub.venue}</em>
-                  {pub.venueDetail ? `, ${pub.venueDetail}` : ''}, {pub.year}.
-                  {pub.note ? ` ${pub.note}` : ''}
                 </p>
-                <p>{pub.summary}</p>
+                <div className="entry-body">
+                  <h2 className="entry-title">{pub.title}</h2>
+                  <p className="soft cite-authors">
+                    {pub.authors.map((name, i) => (
+                      <span key={name}>
+                        {i > 0 ? ', ' : ''}
+                        {name === identity.name ? <strong>{name}</strong> : name}
+                      </span>
+                    ))}
+                    .
+                  </p>
+                  <p className="soft">
+                    <em>{pub.venue}</em>
+                    {pub.venueDetail ? `, ${pub.venueDetail}` : ''}, {pub.year}.{pub.note ? ` ${pub.note}` : ''}
+                  </p>
+                  <p>{pub.summary}</p>
+                </div>
               </article>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
-
-      <ContactSection />
     </main>
   );
 }

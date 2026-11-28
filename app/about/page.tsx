@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import ContactSection from '@/components/ContactSection';
-import FlipUp from '@/components/FlipUp';
-import InteractiveCourseRow from '@/components/InteractiveCourseRow';
-import InteractiveWorkCard from '@/components/InteractiveWorkCard';
 import JsonLd from '@/components/JsonLd';
+import PageHead from '@/components/PageHead';
+import Bend from '@/components/motion/Bend';
+import FollowList from '@/components/motion/FollowList';
+import Portrait from '@/components/motion/Portrait';
+import Reveal from '@/components/motion/Reveal';
 import { leadership } from '@/lib/academic';
+import { paperCard } from '@/lib/home';
 import { SITE_URL, identity, knowsAbout, personId, websiteId, pageSocial } from '@/lib/seo';
-import { contactInfo, courses, publications } from '@/lib/site-content';
+import { contactInfo, courses, publications, specialties } from '@/lib/site-content';
 
 const description =
   'About S M Hozaifa Hossain: semiconductor device and neuromorphic hardware researcher, EEE graduate of the University of Dhaka, IT Consultant at Rahman Rahman Huq and CREST 2027 Research Fellow.';
@@ -49,329 +50,346 @@ const qa = [
   },
 ];
 
+const notes = [
+  {
+    h: 'Research lens',
+    p: 'Neuromorphic devices, TCAD, photovoltaic optimization, and computer vision have shaped how I think about rigor, validation, and constraints.',
+  },
+  {
+    h: 'Leadership',
+    p: 'Chair of the IEEE SIGHT Student Branch at DU (2025), where I directed IEEE HTB Project 23-HTB-115 in rural schools. Treasurer of Optica Bangladesh Student Chapter, DU (2023 to present). Joint Secretary (Technical Affairs), Silicon River Student Branch Central Committee (2026 to 2027).',
+  },
+  {
+    h: 'Practice',
+    p: 'My favorite work lives where research discipline meets the realities of product delivery and user trust.',
+  },
+];
+
+// The papers listed here map to lib/academic ids for the hover cards and anchors.
+const paperIds = ['J2', 'C1', 'J1'];
+
 export default function AboutPage() {
   return (
-    <main>
+    <main id="main">
       <JsonLd data={profilePage} />
-      <section id="hero" data-theme="dark">
-        <div className="content">
-          <div className="hero-grid">
-            <h1 className="hero-name">{identity.name}</h1>
-            <div className="hero-tagline">
-              I care about the <em>thinking behind the build</em> as much as the shipped
-              surface.
-            </div>
-            <div className="hero-meta">
-              <span className="role">Research Fellow &amp; IT Consultant</span>
-              <p>IT Consultant, Rahman Rahman Huq</p>
-              <p>University of Dhaka (EEE, 2026)</p>
-              <p>CREST 2027, Silicon River Bangladesh</p>
-              <p style={{ marginTop: '14px' }}>{contactInfo.location}</p>
-            </div>
-            <div className="hero-sub">
-              <span>Profile &middot; Research &middot; Education</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHead
+        title="About"
+        accent={identity.name}
+        kicker="Profile · Research · Education"
+        kickerRight={contactInfo.location}
+        intro={
+          <>
+            I care about the <em>thinking behind the build</em> as much as the shipped surface.
+          </>
+        }
+        meta={[
+          'Research Fellow & IT Consultant',
+          'IT Consultant, Rahman Rahman Huq',
+          'University of Dhaka (EEE, 2026)',
+          'CREST 2027, Silicon River Bangladesh',
+        ]}
+      />
 
-      <section className="route-panel" data-theme="cream">
-        <div className="content">
-          <div className="route-copy-grid">
-            <div className="route-copy-main">
-              <p className="section-eyebrow">A little more context</p>
-              <h2 className="section-title">
-                Engineering that
-                <br />
+      <section className="sec" aria-labelledby="context-h">
+        <div className="wrap split">
+          <div className="split-side">
+            <Portrait
+              className="headshot"
+              src={identity.imagePath}
+              alt={identity.name}
+              width={800}
+              height={800}
+              sizes="(max-width: 860px) 100vw, 420px"
+              caption={
+                <>
+                  <span>{identity.name}</span>
+                  <span>Dhaka</span>
+                </>
+              }
+            />
+          </div>
+          <div className="stack">
+            <p className="label soft" id="context-h">
+              A little more context
+            </p>
+            <h2 className="h2">
+              <Bend trigger="view">Engineering that</Bend>
+              <Bend trigger="view" delay={0.1}>
                 stays close to reality.
-              </h2>
-              <p className="route-copy" style={{ marginTop: '32px' }}>
-                I&apos;m {identity.name}, a semiconductor device and neuromorphic hardware
-                researcher. I graduated in Electrical and Electronic Engineering from the
-                University of Dhaka in 2026, and I work across TCAD device simulation,
-                spiking neural networks, AI systems, and software products.
-              </p>
-            </div>
-            <div className="route-copy-side">
-              <div className="headshot-frame">
-                <Image
-                  src={identity.imagePath}
-                  alt={identity.name}
-                  fill
-                  priority
-                  sizes="(max-width: 960px) 100vw, 320px"
-                  style={{ objectFit: 'cover' }}
-                />
-              </div>
-              <div className="note-grid">
-                <FlipUp>
-                  <div className="note-card">
-                    <h3>Research lens</h3>
-                    <p>
-                      Neuromorphic devices, TCAD, photovoltaic optimization, and computer
-                      vision have shaped how I think about rigor, validation, and
-                      constraints.
-                    </p>
-                  </div>
-                </FlipUp>
-                <FlipUp>
-                  <div className="note-card">
-                    <h3>Leadership</h3>
-                    <p>
-                      Chair of the IEEE SIGHT Student Branch at DU (2025), where I directed
-                      IEEE HTB Project 23-HTB-115 in rural schools. Treasurer of Optica
-                      Bangladesh Student Chapter, DU (2023 to present). Joint Secretary
-                      (Technical Affairs), Silicon River Student Branch Central Committee
-                      (2026 to 2027).
-                    </p>
-                  </div>
-                </FlipUp>
-                <FlipUp>
-                  <div className="note-card">
-                    <h3>Practice</h3>
-                    <p>
-                      My favorite work lives where research discipline meets the realities
-                      of product delivery and user trust.
-                    </p>
-                  </div>
-                </FlipUp>
-              </div>
-            </div>
+              </Bend>
+            </h2>
+            <p className="lead">
+              I&apos;m {identity.name}, a semiconductor device and neuromorphic hardware researcher. I graduated in
+              Electrical and Electronic Engineering from the University of Dhaka in 2026, and I work across TCAD device
+              simulation, spiking neural networks, AI systems, and software products.
+            </p>
+            <Reveal as="ul" className="tiles t3 short col1" variant="flip">
+              {notes.map((n) => (
+                <li key={n.h} className="tile">
+                  <p className="label soft">{n.h}</p>
+                  <p className="t-det">{n.p}</p>
+                </li>
+              ))}
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section id="faq" className="route-panel" data-theme="pearl">
-        <div className="content">
-          <p className="section-eyebrow">Quick answers</p>
-          <h2 className="section-title" style={{ marginBottom: '56px' }}>
-            In short
-          </h2>
-          {qa.map((item) => (
-            <div key={item.q} className="qa-block">
-              <h2>{item.q}</h2>
-              <p>{item.a}</p>
-              {item.q.startsWith('Who') ? (
-                <p>
-                  Email{' '}
-                  <a className="text-link" href={`mailto:${identity.email}`}>
-                    {identity.email}
-                  </a>
-                  ,{' '}
-                  <a className="text-link" href={identity.linkedin} target="_blank" rel="noreferrer">
-                    LinkedIn
-                  </a>
-                  ,{' '}
-                  <a className="text-link" href={identity.github} target="_blank" rel="noreferrer">
-                    GitHub
-                  </a>
-                  ,{' '}
-                  <a className="text-link" href={identity.facebook} target="_blank" rel="me noreferrer">
-                    Facebook
-                  </a>
-                  .
-                </p>
-              ) : null}
-              {item.q.startsWith('What does') ? (
-                <p>
-                  Expertise: {knowsAbout.join(', ')}.{' '}
-                  <Link href="/research" className="text-link">
-                    Read the research
-                  </Link>
-                  .
-                </p>
-              ) : null}
-              {item.q.startsWith('What has') ? (
-                <p>
-                  <Link href="/awards" className="text-link">
-                    See all awards
-                  </Link>
-                  .
-                </p>
-              ) : null}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="publications" data-theme="cream">
-        <div className="content">
-          <p className="section-eyebrow">Academic output</p>
-          <h2 className="section-title">
-            Research &amp;
-            <br />
-            publications
-          </h2>
-          <div className="work-list" style={{ marginTop: '64px' }}>
-            {publications.map((item) => (
-              <InteractiveWorkCard
-                key={item.client}
-                background={item.background}
-                motif={item.motif}
-                motif2={item.motif2}
-                title={
-                  <>
-                    {item.titleLines[0]}
-                    <br />
-                    {item.titleLines[1]}
-                  </>
-                }
-                brand={item.brand}
-                brandMeta={item.brandMeta}
-                brandMark={item.brandMark}
-                client={item.client}
-                subtitle={item.subtitle}
-                href={item.href}
-                pillLabel={item.pillLabel}
-                reverse={item.reverse}
-              />
+      <section className="sec" id="faq" aria-labelledby="faq-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="faq-h">
+              In short
+            </h2>
+            <span className="label soft">{String(qa.length).padStart(2, '0')}</span>
+          </div>
+          <Reveal className="qa">
+            {qa.map((item) => (
+              <div key={item.q} className="qa-item">
+                <h2 className="qa-q">{item.q}</h2>
+                <div className="qa-a">
+                  <p>{item.a}</p>
+                  {item.q.startsWith('Who') ? (
+                    <p>
+                      Email <a href={`mailto:${identity.email}`}>{identity.email}</a>, phone{' '}
+                      <a href={`tel:${contactInfo.phone}`}>+880 161 500 1456</a>,{' '}
+                      <a href={identity.linkedin} target="_blank" rel="noreferrer">
+                        LinkedIn
+                      </a>
+                      ,{' '}
+                      <a href={identity.github} target="_blank" rel="noreferrer">
+                        GitHub
+                      </a>
+                      ,{' '}
+                      <a href={identity.facebook} target="_blank" rel="me noreferrer">
+                        Facebook
+                      </a>
+                      .
+                    </p>
+                  ) : null}
+                  {item.q.startsWith('What do') ? (
+                    <p>
+                      Expertise: {knowsAbout.join(', ')}. <Link href="/research">Read the research</Link>.
+                    </p>
+                  ) : null}
+                  {item.q.startsWith('What have') ? (
+                    <p>
+                      <Link href="/awards">See all awards</Link>.
+                    </p>
+                  ) : null}
+                </div>
+              </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section id="principles" data-theme="ink">
-        <div className="content">
-          <div className="principles-grid">
-            <p className="principles-label">The principles behind my practice</p>
-            <div className="principles-words">
-              <h2>
-                <span>Curious.</span>
-                <span>Methodical.</span>
-                <span>Accountable.</span>
-              </h2>
-            </div>
-            <div className="principles-desc">
-              <p>
-                I like systems that explain themselves under pressure. That means
-                inspectable metrics, plain-language interfaces, and enough structure that
-                the next person can keep moving.
-              </p>
-              <p>
-                My strongest work usually starts with careful listening, then narrows into
-                models and software that can survive real people, real data, and real
-                deadlines.
-              </p>
-              <a href={`mailto:${contactInfo.email}`} className="cta-pill">
-                Start a conversation
-              </a>
-            </div>
+      <section className="sec" id="specialties" aria-labelledby="spec-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="spec-h">
+              My specialties
+            </h2>
+            <span className="label soft">{String(specialties.length).padStart(2, '0')}</span>
           </div>
-        </div>
-      </section>
-
-      <section id="courses" data-theme="dark">
-        <div className="content">
-          <p className="section-eyebrow">Continuing education</p>
-          <h2 className="section-title">
-            Certifications
-            <br />
-            &amp; courses
-          </h2>
-          <div className="courses-stack">
-            {courses.map((course, index) => (
-              <InteractiveCourseRow key={course.name} index={index} {...course} />
+          <Reveal as="ol" className="rows w-list sm">
+            {specialties.map((s) => (
+              <li key={s.letter}>
+                <div className="w-row">
+                  <span className="w-idx label">{s.letter}</span>
+                  <span className="w-title">{s.name}</span>
+                </div>
+              </li>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section id="experience" data-theme="cream">
-        <div className="content">
-          <p className="section-eyebrow">Work</p>
-          <h2 className="section-title" style={{ marginBottom: '24px' }}>
-            Experience
-          </h2>
-          <FlipUp>
-            <div className="edu-block">
-              <div className="edu-left">
-                <div className="edu-label">Rahman Rahman Huq</div>
-              </div>
-              <div className="edu-right">
-                <h3 className="edu-degree">IT Consultant</h3>
-                <p className="edu-meta">
-                  Dhaka &middot; September 2026 to present &middot; formerly KPMG Bangladesh
-                </p>
-              </div>
-            </div>
-          </FlipUp>
-          <FlipUp>
-            <div className="edu-block">
-              <div className="edu-left">
-                <div className="edu-label">Rahman Rahman Huq</div>
-              </div>
-              <div className="edu-right">
-                <h3 className="edu-degree">Web Design and Development Consultant (contract)</h3>
-                <p className="edu-meta">
-                  Dhaka &middot; 2026 &middot; completed &middot; formerly KPMG Bangladesh
-                </p>
-                <div className="course-list">
-                  <div>
-                    <span>
-                      Consultant for the design and development of the firm&apos;s official
-                      website, rrh.com.bd (Next.js + Payload CMS)
+      <section className="sec" id="publications" aria-labelledby="pubs-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="pubs-h">
+              Research &amp; publications
+            </h2>
+            <Link className="label" href="/publications">
+              <span className="ul">All publications &rarr;</span>
+            </Link>
+          </div>
+          <FollowList as="ul" className="rows p-list">
+            {publications.map((pub, i) => {
+              const id = paperIds[i];
+              const card = id ? paperCard[id] : undefined;
+              return (
+                <li key={pub.client}>
+                  <Link
+                    className="p-row"
+                    href={id ? `/publications#${id}` : '/publications'}
+                    data-follow=""
+                    data-card-k={card?.k ?? `${pub.brand} · ${pub.brandMeta}`}
+                    data-card-v={card?.v ?? pub.client}
+                  >
+                    <span className="label soft">
+                      {pub.brand} &middot; {pub.brandMeta}
                     </span>
-                    <a
-                      className="text-link"
-                      href="https://rrh.com.bd"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Website
+                    <span className="p-title">{pub.subtitle}</span>
+                    <span className="p-arr" aria-hidden="true">
+                      &rarr;
+                    </span>
+                    <span className="p-sum">{pub.titleLines.join(' ')}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </FollowList>
+        </div>
+      </section>
+
+      <section className="sec" id="principles" aria-labelledby="principles-h">
+        <div className="wrap split">
+          <div className="split-side">
+            <p className="label soft" id="principles-h">
+              The principles behind my practice
+            </p>
+          </div>
+          <div className="stack">
+            <p className="words">
+              <span className="sr">Curious. Methodical. Accountable.</span>
+              <Bend trigger="view" hidden>
+                Curious.
+              </Bend>
+              <Bend trigger="view" delay={0.1} hidden>
+                Methodical.
+              </Bend>
+              <Bend trigger="view" delay={0.2} hidden>
+                Accountable.
+              </Bend>
+            </p>
+            <div className="body-copy">
+              <p>
+                I like systems that explain themselves under pressure. That means inspectable metrics, plain-language
+                interfaces, and enough structure that the next person can keep moving.
+              </p>
+              <p>
+                My strongest work usually starts with careful listening, then narrows into models and software that can
+                survive real people, real data, and real deadlines.
+              </p>
+            </div>
+            <p className="links label">
+              <a href={`mailto:${contactInfo.email}`}>
+                <span className="ul">Start a conversation &rarr;</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="courses" aria-labelledby="courses-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="courses-h">
+              Certifications &amp; courses
+            </h2>
+            <span className="label soft">{String(courses.length).padStart(2, '0')}</span>
+          </div>
+          <Reveal as="ul" className="rows p-list">
+            {courses.map((c) => (
+              <li key={c.name}>
+                <a className="p-row" href={c.href} target="_blank" rel="noopener noreferrer">
+                  <span className="label soft">
+                    {c.provider} &middot; {c.tag}
+                  </span>
+                  <span className="p-title">{c.name}</span>
+                  <span className="p-arr" aria-hidden="true">
+                    &#8599;
+                  </span>
+                </a>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="sec" id="experience" aria-labelledby="exp-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="exp-h">
+              Experience
+            </h2>
+            <span className="label soft">Work</span>
+          </div>
+          <Reveal as="ul" className="entries">
+            <li className="entry">
+              <p className="label soft">Rahman Rahman Huq</p>
+              <div className="entry-body">
+                <h3 className="entry-title">IT Consultant</h3>
+                <p className="soft">Dhaka &middot; September 2026 to present &middot; formerly KPMG Bangladesh</p>
+              </div>
+            </li>
+            <li className="entry">
+              <p className="label soft">Rahman Rahman Huq</p>
+              <div className="entry-body">
+                <h3 className="entry-title">Web Design and Development Consultant (contract)</h3>
+                <p className="soft">Dhaka &middot; 2026 &middot; completed &middot; formerly KPMG Bangladesh</p>
+                <ul className="facts tagged">
+                  <li>
+                    <span>
+                      Consultant for the design and development of the firm&apos;s official website, rrh.com.bd
+                      (Next.js + Payload CMS)
+                    </span>
+                    <a className="label" href="https://rrh.com.bd" target="_blank" rel="noopener noreferrer">
+                      <span className="ul">Website</span>
                     </a>
-                  </div>
-                  <div>
+                  </li>
+                  <li>
                     <span>Client-side technical lead; wrote the content seeding pipeline</span>
-                    <span>Lead</span>
-                  </div>
-                </div>
+                    <span className="label">Lead</span>
+                  </li>
+                </ul>
               </div>
-            </div>
-          </FlipUp>
+            </li>
+          </Reveal>
         </div>
       </section>
 
-      <section id="education" data-theme="olive">
-        <div className="content">
-          <p className="section-eyebrow">Academic grounding</p>
-          <h2 className="section-title" style={{ marginBottom: '24px' }}>
-            Education
-          </h2>
-          <FlipUp>
-            <div className="edu-block">
-              <div className="edu-left">
-                <div className="edu-label">University of Dhaka</div>
-              </div>
-              <div className="edu-right">
-                <h3 className="edu-degree">B.Sc. in Electrical &amp; Electronic Engineering</h3>
-                <p className="edu-meta">Graduated 2026 &middot; CGPA 3.72 / 4.00</p>
-                <div className="course-list">
-                  <div>
+      <section className="sec" id="education" aria-labelledby="edu-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="edu-h">
+              Education
+            </h2>
+            <span className="label soft">Academic grounding</span>
+          </div>
+          <Reveal as="ul" className="entries">
+            <li className="entry">
+              <p className="label soft">University of Dhaka</p>
+              <div className="entry-body">
+                <h3 className="entry-title">B.Sc. in Electrical &amp; Electronic Engineering</h3>
+                <p className="soft">Graduated 2026 &middot; CGPA 3.72 / 4.00</p>
+                <ul className="facts tagged">
+                  <li>
                     <span>IELTS Academic: 8.0 overall</span>
-                    <span>Test score</span>
-                  </div>
-                  <div>
+                    <span className="label">Test score</span>
+                  </li>
+                  <li>
                     <span>Thesis: Ferroelectric GAA FETs for neuromorphic systems</span>
-                    <span>Defended Sep 2026</span>
-                  </div>
-                  <div>
+                    <span className="label">Defended Sep 2026</span>
+                  </li>
+                  <li>
                     <span>Advisor: Dr. Mainul Hossain</span>
-                    <span>Research</span>
-                  </div>
+                    <span className="label">Research</span>
+                  </li>
                   {leadership.map((item) => (
-                    <div key={item.role}>
+                    <li key={item.role}>
                       <span>{item.role}</span>
-                      <span>{item.period}</span>
-                    </div>
+                      <span className="label">{item.period}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-            </div>
-          </FlipUp>
+            </li>
+          </Reveal>
         </div>
       </section>
-
-      <ContactSection />
     </main>
   );
 }

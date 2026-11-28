@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import ContactSection from '@/components/ContactSection';
+import PageHead from '@/components/PageHead';
+import Bend from '@/components/motion/Bend';
+import Reveal from '@/components/motion/Reveal';
 import { identity, pageSocial } from '@/lib/seo';
 
 const description =
@@ -16,7 +18,6 @@ export const metadata: Metadata = {
 
 type Block = {
   id: string;
-  theme: string;
   eyebrow: string;
   question: string;
   answer: string;
@@ -30,7 +31,6 @@ type Block = {
 const blocks: Block[] = [
   {
     id: 'thesis',
-    theme: 'cream',
     eyebrow: 'Undergraduate thesis · defended September 2026',
     question: 'What did my undergraduate thesis show?',
     answer:
@@ -67,7 +67,6 @@ const blocks: Block[] = [
   },
   {
     id: 'crest',
-    theme: 'pearl',
     eyebrow: 'CREST 2027 · Silicon River Bangladesh',
     question: 'What is the CREST 2027 research project?',
     answer:
@@ -84,7 +83,6 @@ const blocks: Block[] = [
   },
   {
     id: 'nanowire',
-    theme: 'dark',
     eyebrow: 'IEEE EDS TCAD Hackathon 2026',
     question: 'How does stress improve a sub-10 nm gate-all-around nanowire transistor?',
     answer:
@@ -117,7 +115,6 @@ const blocks: Block[] = [
   },
   {
     id: 'differentiable-silicon',
-    theme: 'olive',
     eyebrow: 'Tesseract Hackathon 2026 · Best-in-Track',
     question: 'What is Differentiable Silicon?',
     answer:
@@ -160,7 +157,6 @@ const blocks: Block[] = [
   },
   {
     id: 'hls',
-    theme: 'cream',
     eyebrow: 'Siemens EDA HLS Hackathon 2026 · 1st place',
     question: 'How was a CNN accelerator made 915 times more energy efficient?',
     answer:
@@ -195,91 +191,111 @@ const blocks: Block[] = [
 
 export default function ResearchPage() {
   return (
-    <main>
-      <section id="hero" data-theme="dark">
-        <div className="content">
-          <div className="hero-grid">
-            <h1 className="hero-tagline">
-              Research by {identity.name}: <em>devices that compute like brains.</em>
-            </h1>
-            <div className="hero-meta">
-              <span className="role">Research</span>
-              <p>Ferroelectric FETs</p>
-              <p>TCAD &amp; device physics</p>
-              <p>Spiking neural networks</p>
-              <p style={{ marginTop: '14px' }}>{identity.location}</p>
-            </div>
-            <p className="hero-bio">
-              {identity.name} researches semiconductor devices and neuromorphic hardware: how
-              ferroelectric transistors can act as low-energy synapses, and how TCAD,
-              high-level synthesis and machine learning connect devices to algorithms. See also{' '}
-              <Link href="/awards" className="text-link">
-                awards
-              </Link>{' '}
-              and{' '}
-              <Link href="/publications" className="text-link">
-                publications
-              </Link>
-              .
-            </p>
-            <div className="hero-sub">
-              <span>Research &middot; Thesis &middot; CREST 2027</span>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main id="main">
+      <PageHead
+        title="Research"
+        accent={
+          <>
+            by {identity.name}: <em>devices that compute like brains.</em>
+          </>
+        }
+        kicker="Research · Thesis · CREST 2027"
+        kickerRight={identity.location}
+        intro={
+          <>
+            {identity.name} researches semiconductor devices and neuromorphic hardware: how ferroelectric transistors can
+            act as low-energy synapses, and how TCAD, high-level synthesis and machine learning connect devices to
+            algorithms. See also <Link href="/awards">awards</Link> and <Link href="/publications">publications</Link>.
+          </>
+        }
+        meta={['Research', 'Ferroelectric FETs', 'TCAD & device physics', 'Spiking neural networks']}
+      />
 
-      {blocks.map((block) => (
-        <section key={block.id} id={block.id} className="route-panel" data-theme={block.theme}>
-          <div className="content">
-            <div className="route-copy-grid">
-              <div className="route-copy-main">
-                <p className="section-eyebrow">{block.eyebrow}</p>
-                <h2 className="section-title-sm">{block.question}</h2>
-                <p className="route-copy" style={{ marginTop: '32px' }}>
-                  {block.answer}
-                </p>
-                <p className="route-copy">{block.detail}</p>
-                {block.links?.map((link) => (
-                  <p key={link.href} className="route-copy">
-                    <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                    </a>
-                  </p>
-                ))}
-                {block.figures?.map((fig) => (
-                  <figure key={fig.src} className="research-figure">
-                    <div className="research-figure-frame">
-                      <Image
-                        src={fig.src}
-                        alt={fig.alt}
-                        width={fig.width}
-                        height={fig.height}
-                        sizes="(max-width: 960px) 100vw, 640px"
-                      />
-                    </div>
-                    <figcaption>{fig.caption}</figcaption>
-                  </figure>
-                ))}
+      <nav className="sec-tight" aria-labelledby="topics-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="topics-h">
+              Topics on this page
+            </h2>
+            <span className="label soft">{String(blocks.length).padStart(2, '0')}</span>
+          </div>
+          <Reveal as="ol" className="rows p-list index-list">
+            {blocks.map((block, i) => (
+              <li key={block.id}>
+                <a className="p-row" href={`#${block.id}`}>
+                  <span className="label soft">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="p-title">{block.question}</span>
+                  <span className="p-arr" aria-hidden="true">
+                    &darr;
+                  </span>
+                </a>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </nav>
+
+      {blocks.map((block, i) => (
+        <section key={block.id} id={block.id} className="sec" aria-labelledby={`${block.id}-h`}>
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="label soft">{block.eyebrow}</p>
+              <span className="label soft">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <div className="split">
+              <div className="split-side">
+                <p className="label">{block.numbersTitle}</p>
+                <Reveal as="ul" className="facts">
+                  {block.numbers.map((n, k) => (
+                    <li key={n}>
+                      <span className="label">{String(k + 1).padStart(2, '0')}</span>
+                      <span>{n}</span>
+                    </li>
+                  ))}
+                </Reveal>
               </div>
-              <div className="route-copy-side">
-                <div className="meta-card">
-                  <h3>{block.numbersTitle}</h3>
-                  <div className="stack-pills">
-                    {block.numbers.map((n) => (
-                      <span key={n} className="stack-pill">
-                        {n}
-                      </span>
+              <div className="stack">
+                <h2 className="h2-serif" id={`${block.id}-h`}>
+                  <Bend trigger="view">{block.question}</Bend>
+                </h2>
+                <p className="lead">{block.answer}</p>
+                <div className="body-copy">
+                  <p>{block.detail}</p>
+                </div>
+                {block.links?.length ? (
+                  <ul className="links label">
+                    {block.links.map((link) => (
+                      <li key={link.href}>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          <span className="ul">{link.label} &#8599;</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {block.figures?.length ? (
+                  <div className="figs">
+                    {block.figures.map((fig) => (
+                      <figure key={fig.src} className="fig">
+                        <div className="fig-frame">
+                          <Image
+                            src={fig.src}
+                            alt={fig.alt}
+                            width={fig.width}
+                            height={fig.height}
+                            sizes="(max-width: 860px) 100vw, 760px"
+                          />
+                        </div>
+                        <figcaption className="cap">{fig.caption}</figcaption>
+                      </figure>
                     ))}
                   </div>
-                </div>
+                ) : null}
               </div>
             </div>
           </div>
         </section>
       ))}
-
-      <ContactSection />
     </main>
   );
 }

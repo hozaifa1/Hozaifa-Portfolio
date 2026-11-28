@@ -1,9 +1,8 @@
-import type { Metadata } from 'next';
-import { DM_Sans } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Newsreader, Sofia_Sans_Extra_Condensed, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
-import PillNav from '@/components/PillNav';
-import ThemeShiftController from '@/components/ThemeShiftController';
-import SmoothScroll from '@/components/SmoothScroll';
+import SiteHeader from '@/components/SiteHeader';
+import ContactFooter from '@/components/footer/ContactFooter';
 import JsonLd from '@/components/JsonLd';
 import {
   SITE_URL,
@@ -16,11 +15,38 @@ import {
   websiteId,
 } from '@/lib/seo';
 
-const dmSans = DM_Sans({
+const display = Sofia_Sans_Extra_Condensed({
   subsets: ['latin'],
-  weight: ['200', '300', '400', '500', '700'],
-  variable: '--font-dm-sans',
+  weight: ['800', '900'],
+  variable: '--font-display',
+  display: 'swap',
 });
+
+const serif = Newsreader({
+  subsets: ['latin'],
+  weight: 'variable',
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const mono = Spline_Sans_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+// Runs before first paint: motion start states apply only when motion is allowed,
+// so the page reads fine with scripts off or reduced motion on.
+const motionGate = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.webdriver)document.documentElement.classList.add('motion')}catch(e){}`;
+
+export const viewport: Viewport = {
+  themeColor: '#f2f1ec',
+  colorScheme: 'light',
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -96,12 +122,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={dmSans.variable}>
-      <body className={dmSans.className}>
+    <html
+      lang="en"
+      className={`${display.variable} ${serif.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionGate }} />
+      </head>
+      <body>
         <JsonLd data={graph} />
-        <ThemeShiftController />
-        <PillNav />
-        <SmoothScroll>{children}</SmoothScroll>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <div className="site" id="site">
+          {children}
+          <ContactFooter />
+        </div>
       </body>
     </html>
   );

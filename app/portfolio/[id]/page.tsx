@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ContactSection from '@/components/ContactSection';
-import FlipUp from '@/components/FlipUp';
-import InteractiveCourseRow from '@/components/InteractiveCourseRow';
+import PageHead from '@/components/PageHead';
+import Reveal from '@/components/motion/Reveal';
 import { projects } from '@/lib/data';
+import { publicFileExists } from '@/lib/files';
 import { pageSocial } from '@/lib/seo';
 import { contactInfo } from '@/lib/site-content';
 
@@ -48,16 +48,6 @@ const lmsFeatures = [
   { name: 'Major-Aware Result Entry', provider: 'Mismatch prevention layer', tag: 'QA' },
   { name: 'Biometric Integration', provider: 'Attendance sync for 500+ students', tag: 'ID' },
   { name: 'Academic Payment Processing', provider: 'Finance and release automation', tag: 'PAY' },
-];
-
-const featureThemeBackgrounds = ['#b8e4cc', '#ede9b0', '#f0816a', '#d4c9f0', '#c8cdd4', '#f5f2ea'];
-const featureThemeMotifs = [
-  'rgba(10,45,26,0.3)',
-  'rgba(58,50,0,0.25)',
-  'rgba(255,255,255,0.35)',
-  'rgba(26,16,64,0.22)',
-  'rgba(26,30,36,0.22)',
-  'rgba(20,20,20,0.16)',
 ];
 
 const projectScreens: Record<string, { src: string; title: string; description: string }[]> = {
@@ -107,13 +97,9 @@ const projectScreens: Record<string, { src: string; title: string; description: 
   ],
 };
 
-function buildFeatureRows(items: { name: string; provider: string; tag: string }[]) {
-  return items.map((item, index) => ({
-    ...item,
-    background: featureThemeBackgrounds[index % featureThemeBackgrounds.length],
-    motif: featureThemeMotifs[index % featureThemeMotifs.length],
-    mark: String.fromCharCode(65 + index),
-  }));
+/** "solverCalls" -> "solver calls" */
+function humanize(key: string) {
+  return key.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
 }
 
 export default async function ProjectDetailPage({
@@ -128,14 +114,10 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const featureRows =
-    project.id === 'prova-erp'
-      ? buildFeatureRows(erpFeatures)
-      : project.id === 'igmis-lms'
-        ? buildFeatureRows(lmsFeatures)
-        : [];
+  const features =
+    project.id === 'prova-erp' ? erpFeatures : project.id === 'igmis-lms' ? lmsFeatures : [];
 
-  const screens =
+  const screens = (
     projectScreens[project.id] ??
     (project.image
       ? [
@@ -145,204 +127,197 @@ export default async function ProjectDetailPage({
             description: project.description,
           },
         ]
-      : []);
+      : [])
+  ).filter((screen) => publicFileExists(screen.src));
+
+  const index = projects.findIndex((item) => item.id === project.id);
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <main>
-      <section id="hero" data-theme="dark">
-        <div className="content">
-          <div className="hero-grid">
-            <h1 className="hero-tagline">
-              {project.title}
-              <br />
-              <em>{project.client}</em>
-            </h1>
-            <div className="hero-meta">
-              <span className="role">Case study</span>
-              <p>{project.category}</p>
-              <p>{project.status}</p>
-              <p>{contactInfo.location}</p>
-            </div>
-            <div className="hero-sub">
-              <span>{project.category} &middot; Detailed breakdown</span>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main id="main">
+      <PageHead
+        title={project.title}
+        accent={project.client}
+        kicker={
+          <>
+            <Link href="/portfolio">
+              <span className="ul">Portfolio</span>
+            </Link>{' '}
+            &middot; Case study
+          </>
+        }
+        kickerRight={`${project.category} · Detailed breakdown`}
+        meta={['Case study', project.category, project.status, contactInfo.location]}
+      />
 
-      <section className="route-panel" data-theme="cream">
-        <div className="content">
-          <div className="route-copy-grid">
-            <div className="route-copy-main">
-              <p className="section-eyebrow">Project overview</p>
-              <h2 className="section-title">
-                Why this build
-                <br />
-                mattered.
-              </h2>
-              <p className="route-copy" style={{ marginTop: '32px' }}>
-                {project.description}
-              </p>
-              <div className="route-actions" style={{ marginTop: '40px' }}>
-                <Link href="/portfolio" className="ghost-cta">
-                  Back to archive
+      <section className="sec-tight" aria-labelledby="overview-h">
+        <div className="wrap split">
+          <div className="split-side">
+            <p className="label soft" id="overview-h">
+              Project overview
+            </p>
+            <p className="label">Why this build mattered.</p>
+          </div>
+          <div className="stack">
+            <p className="lead">{project.description}</p>
+            <ul className="links label">
+              <li>
+                <Link href="/portfolio">
+                  <span className="ul">&larr; Back to archive</span>
                 </Link>
-                {project.github ? (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="big-cta">
-                    View source
+              </li>
+              {project.github ? (
+                <li>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    <span className="ul">View source &#8599;</span>
                   </a>
-                ) : null}
-                {project.live ? (
-                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="ghost-cta">
-                    Live demo
+                </li>
+              ) : null}
+              {project.live ? (
+                <li>
+                  <a href={project.live} target="_blank" rel="noopener noreferrer">
+                    <span className="ul">Live demo &#8599;</span>
                   </a>
-                ) : null}
-                {project.links?.map((link) => (
-                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="big-cta">
-                    {link.label}
+                </li>
+              ) : null}
+              {project.links?.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    <span className="ul">{link.label} &#8599;</span>
                   </a>
+                </li>
+              ))}
+            </ul>
+            <div>
+              <p className="label soft">Snapshot</p>
+              <p className="body-copy snapshot">
+                {project.client} / {project.status} / {project.tech.slice(0, 3).join(', ')}
+              </p>
+              <Reveal as="ul" className="facts" aria-label="Stack">
+                {project.tech.map((tech, i) => (
+                  <li key={tech}>
+                    <span className="label">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{tech}</span>
+                  </li>
                 ))}
-              </div>
+              </Reveal>
             </div>
-            <div className="route-copy-side">
-              <div className="meta-card">
-                <h3>Snapshot</h3>
-                <p>
-                  {project.client} / {project.status} / {project.tech.slice(0, 3).join(', ')}
-                </p>
-                <div className="stack-pills">
-                  {project.tech.map((tech) => (
-                    <span key={tech} className="stack-pill">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="impact-grid" style={{ marginTop: '56px' }}>
-            {Object.entries(project.impact).map(([key, value]) => (
-              <div key={key} className="impact-card">
-                <div className="value">{value}</div>
-                <div className="label">{key}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      <section id="work" data-theme="dark">
-        <div className="content">
-          <p className="section-eyebrow">System views</p>
-          <h2 className="section-title">
-            Screens and
-            <br />
-            surfaces
-          </h2>
-          <div className="screen-grid">
-            {screens.map((screen) => (
-              <FlipUp key={screen.src}>
-                <div className="screen-card">
-                  <div className="screen-frame">
-                    <Image
-                      src={screen.src}
-                      alt={screen.title}
-                      fill
-                      sizes="(max-width: 960px) 100vw, 50vw"
-                      style={{ objectFit: 'cover' }}
-                    />
+      <section className="sec-tight" aria-labelledby="impact-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="impact-h">
+              Impact
+            </h2>
+            <span className="label soft">{String(Object.keys(project.impact).length).padStart(2, '0')}</span>
+          </div>
+          <Reveal as="ul" className="tiles t3 short" variant="flip">
+            {Object.entries(project.impact).map(([key, value]) => (
+              <li key={key} className="tile">
+                <p className="label soft">{humanize(key)}</p>
+                <p className="t-big md">{value}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {screens.length > 0 ? (
+        <section className="sec" aria-labelledby="screens-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 className="label" id="screens-h">
+                System views: screens and surfaces
+              </h2>
+              <span className="label soft">{String(screens.length).padStart(2, '0')}</span>
+            </div>
+            <Reveal className="screens">
+              {screens.map((screen) => (
+                <figure key={screen.src} className="fig">
+                  <div className="fig-frame cover">
+                    <Image src={screen.src} alt={screen.title} fill sizes="(max-width: 760px) 100vw, 560px" />
                   </div>
-                  <div className="screen-copy">
+                  <figcaption>
                     <strong>{screen.title}</strong>
                     <p>{screen.description}</p>
-                  </div>
-                </div>
-              </FlipUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="principles" data-theme="ink">
-        <div className="content">
-          <div className="route-copy-grid">
-            <div className="route-copy-main">
-              <p className="section-eyebrow">What shipped inside</p>
-              <h2 className="section-title">
-                Key features
-                <br />
-                and modules
-              </h2>
-            </div>
-            <div className="route-copy-side">
-              <p className="route-copy">
-                The architecture, workflow and results that made this project useful.
-              </p>
-            </div>
-          </div>
-
-          {featureRows.length > 0 ? (
-            <div className="courses-stack" style={{ marginTop: '56px' }}>
-              {featureRows.map((feature, index) => (
-                <InteractiveCourseRow
-                  key={feature.name}
-                  index={index}
-                  name={feature.name}
-                  provider={feature.provider}
-                  background={feature.background}
-                  motif={feature.motif}
-                  mark={feature.mark}
-                  tag={feature.tag}
-                />
+                  </figcaption>
+                </figure>
               ))}
-            </div>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="sec" aria-labelledby="features-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 className="label" id="features-h">
+              What shipped inside: key features and modules
+            </h2>
+            <span className="label soft">
+              {String(features.length || project.highlights.length).padStart(2, '0')}
+            </span>
+          </div>
+          <p className="lead sec-lead">The architecture, workflow and results that made this project useful.</p>
+          {features.length > 0 ? (
+            <Reveal as="ul" className="rows p-list">
+              {features.map((feature, i) => (
+                <li key={feature.name}>
+                  <div className="p-row">
+                    <span className="label soft">
+                      {String.fromCharCode(65 + i)} &middot; {feature.tag}
+                    </span>
+                    <span className="p-title">{feature.name}</span>
+                    <span className="p-sum">{feature.provider}</span>
+                  </div>
+                </li>
+              ))}
+            </Reveal>
           ) : (
-            <div className="note-grid" style={{ marginTop: '56px' }}>
+            <Reveal as="ul" className="tiles t3 short" variant="flip">
               {project.highlights.map((highlight) => (
-                <FlipUp key={highlight}>
-                  <div className="note-card">
-                    <h3>Highlight</h3>
-                    <p>{highlight}</p>
-                  </div>
-                </FlipUp>
+                <li key={highlight} className="tile">
+                  <p className="label soft">Highlight</p>
+                  <p className="t-det">{highlight}</p>
+                </li>
               ))}
-            </div>
+            </Reveal>
           )}
         </div>
       </section>
 
-      <section id="education" data-theme="olive">
-        <div className="content">
-          <p className="section-eyebrow">Delivery summary</p>
-          <h2 className="section-title" style={{ marginBottom: '24px' }}>
-            Build notes
-          </h2>
-          <FlipUp>
-            <div className="edu-block">
-              <div className="edu-left">
-                <div className="edu-label">Project essentials</div>
-              </div>
-              <div className="edu-right">
-                <h3 className="edu-degree">{project.title}</h3>
-                <p className="edu-meta">
-                  {project.client} &middot; {project.status} &middot; {project.category}
-                </p>
-                <div className="course-list">
-                  {project.highlights.map((highlight, index) => (
-                    <div key={highlight}>
-                      <span>{highlight}</span>
-                      <span>{index + 1}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FlipUp>
+      <section className="sec" aria-labelledby="notes-h">
+        <div className="wrap split">
+          <div className="split-side">
+            <p className="label soft" id="notes-h">
+              Delivery summary: build notes
+            </p>
+            <p className="label">Project essentials</p>
+          </div>
+          <div className="stack">
+            <h2 className="h2-serif">{project.title}</h2>
+            <p className="label soft">
+              {project.client} &middot; {project.status} &middot; {project.category}
+            </p>
+            <Reveal as="ol" className="facts">
+              {project.highlights.map((highlight, i) => (
+                <li key={highlight}>
+                  <span className="label">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </Reveal>
+            <p className="more label">
+              <Link href={`/portfolio/${next.id}`}>
+                <span className="ul">Next: {next.title} &rarr;</span>
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
-
-      <ContactSection />
     </main>
   );
 }
