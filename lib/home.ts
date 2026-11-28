@@ -50,6 +50,22 @@ export const selectedWork = [
     href: '/research#thesis',
     img: '/images/slides/thesis-transfer-curve.webp',
   },
+  {
+    title: 'AmarCircular',
+    award: 'Live product',
+    event: 'Bangladesh Bank circulars, summarised',
+    href: 'https://amarcircular.com',
+    img: '/images/work/amarcircular.webp',
+    external: true,
+  },
+  {
+    title: 'rrh.com.bd',
+    award: 'Website',
+    event: 'Rahman Rahman Huq, Chartered Accountants',
+    href: 'https://rrh.com.bd',
+    img: '/images/work/rrh.webp',
+    external: true,
+  },
 ];
 
 /** The figure shown beside each post in lists. */

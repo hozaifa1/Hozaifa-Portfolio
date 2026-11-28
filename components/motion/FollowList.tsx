@@ -30,10 +30,10 @@ export default function FollowList({ children, className, as = 'ol', images = []
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 26, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 260, damping: 26, mass: 0.6 });
+  const sx = useSpring(x, { stiffness: 95, damping: 20, mass: 0.9 });
+  const sy = useSpring(y, { stiffness: 95, damping: 20, mass: 0.9 });
   const vx = useVelocity(sx);
-  const rotate = useTransform(vx, (v) => Math.max(-8, Math.min(8, v / 120)));
+  const rotate = useTransform(vx, (v) => Math.max(-6, Math.min(6, v / 180)));
 
   useEffect(() => {
     const el = listRef.current;
@@ -51,7 +51,7 @@ export default function FollowList({ children, className, as = 'ol', images = []
 
 
   const place = (cx: number, cy: number, jump: boolean) => {
-    if (jump || reduce) {
+    if (jump) {
       x.jump(cx);
       y.jump(cy);
       sx.jump(cx);

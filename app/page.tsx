@@ -109,22 +109,35 @@ export default function Home() {
             <span className="label soft">{String(selectedWork.length).padStart(2, '0')}</span>
           </div>
           <FollowList className="rows w-list" images={workImages}>
-            {selectedWork.map((w, i) => (
-              <li key={w.href}>
-                <Link className="w-row" href={w.href} data-follow="" data-img={w.img}>
+            {selectedWork.map((w, i) => {
+              const inner = (
+                <>
                   <span className="w-idx label">{String(i + 1).padStart(2, '0')}</span>
                   <span className="w-title">
                     {w.title}
                     <span className="w-arr" aria-hidden="true">
-                      &rarr;
+                      {w.external ? '↗' : '→'}
                     </span>
                   </span>
                   <span className="w-meta">
                     <em>{w.award}</em>, {w.event}
                   </span>
-                </Link>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={w.href}>
+                  {w.external ? (
+                    <a className="w-row" href={w.href} target="_blank" rel="noopener noreferrer" data-follow="" data-img={w.img}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link className="w-row" href={w.href} data-follow="" data-img={w.img}>
+                      {inner}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </FollowList>
           <p className="more label">
             <Link href="/research">

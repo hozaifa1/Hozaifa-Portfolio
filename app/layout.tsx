@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Newsreader, Sofia_Sans_Extra_Condensed, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
+import MotionLayer from '@/components/motion/MotionLayer';
 import ContactFooter from '@/components/footer/ContactFooter';
 import JsonLd from '@/components/JsonLd';
 import {
@@ -136,6 +137,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteHeader />
+        <MotionLayer />
         <div className="site" id="site">
           {children}
           <ContactFooter />
