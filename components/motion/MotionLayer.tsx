@@ -189,7 +189,7 @@ function Gauge() {
 
 /** Site-wide motion: pointer-led cursor and spotlight, scroll-speed lean on giant type, and an Id-Vg scroll gauge. */
 export default function MotionLayer() {
-  // Big movement (the scroll lean) follows the reduced-motion gate; the cursor and gauge are small and always on for mice.
+  // The scroll lean follows the motion gate; the cursor and gauge are for mice only.
   const allowed = useMotionAllowed();
   const fine = useMedia('(hover: hover) and (pointer: fine)');
   const automated = useSyncExternalStore(noSubscribe, () => navigator.webdriver === true, () => true);

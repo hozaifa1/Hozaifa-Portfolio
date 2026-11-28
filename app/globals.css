@@ -41,9 +41,7 @@
     --fs-name-b: clamp(4rem, calc(15vw - 6px), 10rem);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+html { scroll-behavior: smooth; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -406,6 +404,8 @@ a:hover .ul, a:focus-visible .ul, a.ul:hover, a.ul:focus-visible { background-si
 .copy:hover { background: rgba(17, 17, 17, 0.07); border-color: var(--signal); }
 .copy:active { transform: scale(0.95); }
 .copy.done, .copy.done:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.copy.send { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; text-decoration: none; }
+.copy.send:hover, .copy.send:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .profiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px clamp(18px, 2.6vw, 36px); list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; }
 .profiles a { display: inline-block; padding: 10px 0; text-decoration: none; transition: transform 0.6s var(--ease-soft); }
 .base { margin: clamp(72px, 10vw, 140px) 0 0; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; text-align: left; }
@@ -441,12 +441,6 @@ a:hover .ul, a:focus-visible .ul, a.ul:hover, a.ul:focus-visible { background-si
 .gauge .g-soft { color: var(--ink-soft); }
 @media (max-width: 760px), (hover: none) { .gauge { display: none; } }
 
-/* Reduced motion: keep gentle hover fades and colour changes, drop keyframe movement. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
-  .pt img, .fig-frame img { transition: none; }
-  .motion [data-intro] { opacity: 1; }
-}
 @media print {
   .hdr, .overlay, .follow, .wall, .progress, .gauge, .cur-dot, .cur-ring { display: none; }
   .motion [data-intro] { opacity: 1; animation: none; }

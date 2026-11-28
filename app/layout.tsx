@@ -41,7 +41,8 @@ const mono = Spline_Sans_Mono({
 
 // Runs before first paint: motion start states apply only when motion is allowed,
 // so the page reads fine with scripts off or reduced motion on.
-const motionGate = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.webdriver)document.documentElement.classList.add('motion')}catch(e){}`;
+// Motion always plays (by the site owner's choice); only automated browsers get the still version.
+const motionGate = `try{if(!navigator.webdriver)document.documentElement.classList.add('motion')}catch(e){}`;
 
 export const viewport: Viewport = {
   themeColor: '#f2f1ec',

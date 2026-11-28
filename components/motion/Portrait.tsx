@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { animate, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { animate, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ease, motionOn } from './gate';
 
 type Props = {
@@ -20,7 +20,7 @@ type Props = {
 
 /** A grayscale framed portrait that tilts a little toward the pointer. */
 export default function Portrait({ src, alt, width, height, sizes, priority, caption, className = '', intro }: Props) {
-  const reduce = useReducedMotion();
+  const reduce = false;
   const figRef = useRef<HTMLElement>(null);
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);

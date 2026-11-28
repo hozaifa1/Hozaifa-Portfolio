@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { inView } from 'framer-motion';
 
-/** True when the pre-paint script allowed motion (no reduced-motion preference, not a headless browser). */
+/** True when the pre-paint script allowed motion (any real browser; automated browsers get the still version). */
 export function motionOn() {
   if (typeof document === 'undefined') return false;
   return document.documentElement.classList.contains('motion');

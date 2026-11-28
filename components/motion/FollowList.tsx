@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { play } from './Reveal';
 import { revealOnView, useMedia } from './gate';
 
@@ -20,7 +20,7 @@ type Props = {
  */
 export default function FollowList({ children, className, as = 'ol', images = [] }: Props) {
   const listRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = false;
   const [on, setOn] = useState(false);
   const [left, setLeft] = useState(false);
   const [img, setImg] = useState<string | null>(null);
