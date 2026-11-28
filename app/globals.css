@@ -424,7 +424,11 @@ a:hover .ul, a:focus-visible .ul, a.ul:hover, a.ul:focus-visible { background-si
 .cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--signal); }
 .cur-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1px solid var(--ink); display: grid; place-items: center; transition: width 0.7s var(--ease-soft), height 0.7s var(--ease-soft), margin 0.7s var(--ease-soft), background-color 0.7s var(--ease-soft), border-color 0.7s var(--ease-soft), opacity 0.5s var(--ease-soft); }
 .cur-ring .cur-label { font-family: var(--f-mono); font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); opacity: 0; transform: scale(0.6); transition: opacity 0.5s var(--ease-soft), transform 0.7s var(--ease-soft); white-space: nowrap; }
-.cur-ring.hot { width: 72px; height: 72px; margin: -36px 0 0 -36px; background: rgba(255, 90, 31, 0.14); border-color: var(--signal); }
+.cur-ring.hot { width: 72px; height: 72px; margin: -36px 0 0 -36px; border-color: var(--signal); }
+.cur-lens { position: fixed; left: 0; top: 0; z-index: 89; pointer-events: none; border-radius: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; background: var(--signal); mix-blend-mode: lighten; transition: width 0.7s var(--ease-soft), height 0.7s var(--ease-soft), margin 0.7s var(--ease-soft), opacity 0.5s var(--ease-soft); }
+.cur-lens.hot { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+.cur-lens.down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+.cur-lens.lab, .cur-lens.gone { opacity: 0; }
 .cur-ring.lab { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--ink); border-color: var(--ink); }
 .cur-ring.lab .cur-label { opacity: 1; transform: none; }
 .cur-ring.down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
@@ -442,7 +446,7 @@ a:hover .ul, a:focus-visible .ul, a.ul:hover, a.ul:focus-visible { background-si
 @media (max-width: 760px), (hover: none) { .gauge { display: none; } }
 
 @media print {
-  .hdr, .overlay, .follow, .wall, .progress, .gauge, .cur-dot, .cur-ring { display: none; }
+  .hdr, .overlay, .follow, .wall, .progress, .gauge, .cur-dot, .cur-ring, .cur-lens { display: none; }
   .motion [data-intro] { opacity: 1; animation: none; }
 }
 

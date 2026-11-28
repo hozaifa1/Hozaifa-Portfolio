@@ -90,6 +90,8 @@ function Cursor() {
 
   return (
     <>
+      {/* The lens lightens what sits under it: black text inside the circle turns orange, paper stays paper. */}
+      <motion.div className={`cur-lens ${state}${down ? ' down' : ''}${gone ? ' gone' : ''}`} style={{ x: rx, y: ry }} aria-hidden="true" />
       <motion.div className={`cur-ring ${state}${down ? ' down' : ''}${gone ? ' gone' : ''}`} style={{ x: rx, y: ry }} aria-hidden="true">
         <span className="cur-label">{label}</span>
       </motion.div>
