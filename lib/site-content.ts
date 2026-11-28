@@ -134,7 +134,7 @@ export const featuredWork: ShowcaseCard[] = [
     motif: 'rgba(26,16,64,0.22)',
     motif2: 'rgba(26,16,64,0.15)',
     client: 'IEEE EDS TCAD Hackathon 2026',
-    subtitle: 'Winner (one of three) and the first winner from Bangladesh: a stress-engineered gate-all-around silicon nanowire nMOS, simulated in Sentaurus TCAD.',
+    subtitle: 'Winner (among the three) and the first winner from Bangladesh: a stress-engineered gate-all-around silicon nanowire nMOS, simulated in Sentaurus TCAD.',
     href: '/research#nanowire',
     pillLabel: 'See the Work',
   },

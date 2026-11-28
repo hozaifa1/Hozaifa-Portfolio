@@ -50,9 +50,9 @@ export const awards: Award[] = [
     slug: 'ieee-eds-tcad-2026',
     date: '2026',
     shortDate: '2026',
-    title: 'Winner (one of three), IEEE EDS TCAD Hackathon',
+    title: 'Winner (among the three), IEEE EDS TCAD Hackathon',
     organiser: 'IEEE Electron Devices Society (EDS) Educational Activities Committee',
-    summary: 'One of three international winners, and the first winner from Bangladesh.',
+    summary: 'Among the three international winners, and the first winner from Bangladesh.',
     built:
       'A sub-10 nm stress-engineered gate-all-around (GAA) silicon nanowire nMOS, designed, simulated and optimized in Synopsys Sentaurus TCAD on consumer hardware, showing quantum transport and subthreshold physics. Geometry: gate length 15 nm, diameter 6 nm, EOT 0.9 nm. I am the first winner from Bangladesh.',
     numbers: [

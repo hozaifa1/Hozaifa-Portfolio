@@ -88,7 +88,7 @@ const blocks: Block[] = [
     answer:
       'Applying 1 GPa of uniaxial tensile stress along a 6 nm silicon nanowire repopulates its conduction-band subbands. In my Sentaurus TCAD design this gave 35% more on-current and 32% more transconductance, while band-to-band tunneling and quantum corrections kept off-state leakage at 0.99 pA.',
     detail:
-      'The nMOS has a 15 nm gate length, 6 nm diameter and 0.9 nm EOT (0.4 nm SiO2 interface layer plus 2.82 nm HfO2, κ = 22), built as a six-material 3D cylinder in Sentaurus Structure Editor with 0.2 nm radial mesh refinement. Simulation used deformation-potential and eSubBand models, density-gradient quantum correction and nonlocal-path band-to-band tunneling. This design made me one of three international winners of the IEEE EDS TCAD Hackathon 2026, and the first winner from Bangladesh.',
+      'The nMOS has a 15 nm gate length, 6 nm diameter and 0.9 nm EOT (0.4 nm SiO2 interface layer plus 2.82 nm HfO2, κ = 22), built as a six-material 3D cylinder in Sentaurus Structure Editor with 0.2 nm radial mesh refinement. Simulation used deformation-potential and eSubBand models, density-gradient quantum correction and nonlocal-path band-to-band tunneling. This design placed me among the three international winners of the IEEE EDS TCAD Hackathon 2026, and the first winner from Bangladesh.',
     numbersTitle: 'Key numbers',
     numbers: [
       '+35% ION (5.42 µA, 287 µA/µm)',

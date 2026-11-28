@@ -42,7 +42,7 @@ const qa = [
   },
   {
     q: 'What have I won?',
-    a: 'I am a CREST 2027 Research Fellow, won first place at the Siemens EDA HLS Hackathon 2026, and was one of three winners of the IEEE EDS TCAD Hackathon 2026, the first winner from Bangladesh. I also took Best-in-Track at the Tesseract Hackathon 2026 and received an IEEE Humanitarian Technologies Board recognition in 2025.',
+    a: 'I am a CREST 2027 Research Fellow, won first place at the Siemens EDA HLS Hackathon 2026, and was among the three winners of the IEEE EDS TCAD Hackathon 2026, the first winner from Bangladesh. I also took Best-in-Track at the Tesseract Hackathon 2026 and received an IEEE Humanitarian Technologies Board recognition in 2025.',
   },
   {
     q: 'Where did I study?',

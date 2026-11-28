@@ -137,9 +137,22 @@ function Gauge() {
   const [vg, setVg] = useState('0.00');
   const dx = useMotionValue(0);
   const dy = useMotionValue(56);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
     if (pathRef.current) setLen(pathRef.current.getTotalLength());
+    // Shown only while the page moves, so it never sits over text at rest.
+    let t = 0;
+    const onScroll = () => {
+      setShow(true);
+      window.clearTimeout(t);
+      t = window.setTimeout(() => setShow(false), 1100);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(t);
+    };
   }, []);
 
   const offset = useTransform(p, (v) => len * (1 - v));
@@ -153,7 +166,7 @@ function Gauge() {
   });
 
   return (
-    <div className="gauge" aria-hidden="true">
+    <div className={`gauge${show ? ' show' : ''}`} aria-hidden="true">
       <svg viewBox="0 0 120 60">
         <path className="g-axis" d="M0 0 V56 H120" />
         <motion.path
