@@ -35,6 +35,7 @@ S M Hozaifa Hossain is a semiconductor device and neuromorphic hardware research
 - [Awards](https://hozaifa.dev/awards): CREST 2027, Siemens EDA HLS, IEEE EDS TCAD, Tesseract 2026, IEEE HTB
 - [Publications](https://hozaifa.dev/publications): full citation list (IJABC 2024, Social Network Analysis and Mining 2026, IEEE EDTM 2026)
 - [Writing](https://hozaifa.dev/writing): first-hand technical write-ups
+- [How I sent a heartbeat classifier's gradient into a transistor simulator for the Tesseract Hackathon 2026](https://hozaifa.dev/writing/tesseract-hackathon-differentiable-silicon): Differentiable Silicon, the gradient path from a spiking network into Sentaurus and DEVSIM, results and upstream fixes
 - [How I designed a 6 nm silicon nanowire transistor for the IEEE EDS TCAD Hackathon 2026](https://hozaifa.dev/writing/ieee-eds-tcad-hackathon-gaa-nanowire): the gate-all-around nanowire design, physics models, gate-stack and stress results
 - [How I cut CNN inference energy 915x to win the Siemens EDA HLS Hackathon 2026](https://hozaifa.dev/writing/siemens-hls-hackathon-cnn-energy-915x): design flow, every major step from 6,877 nJ to 7.51 nJ, and the final settings
 - [Software portfolio](https://hozaifa.dev/portfolio): research, AI systems and production software case studies
