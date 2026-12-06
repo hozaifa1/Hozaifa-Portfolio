@@ -29,6 +29,8 @@ export const sameAs = [
   identity.facebook,
   identity.orcid,
   identity.scholar,
+  'https://www.semanticscholar.org/author/2584923474',
+  'https://www.wikidata.org/wiki/Q142388725',
 ];
 
 export const personId = `${SITE_URL}/#person`;
